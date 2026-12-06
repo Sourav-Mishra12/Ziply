@@ -1,0 +1,44 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+.pytest_cache/
+
+release/
+
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Testing and coverage
+.coverage
+htmlcov/
+
+# Windows files
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# MSIX packaging
+*.msix
+*.msixbundle
+*.msixupload
+*.appx
+*.appxbundle
+
+# Signing certificates and private keys
+*.pfx
+*.p12
+*.key
+*.pem
