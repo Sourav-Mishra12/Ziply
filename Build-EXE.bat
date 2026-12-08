@@ -10,7 +10,7 @@ if not exist ".venv\Scripts\python.exe" (
 if errorlevel 1 goto failed
 ".venv\Scripts\python.exe" -m pytest -q
 if errorlevel 1 goto failed
-".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --onedir --windowed --collect-all tkinterdnd2 --collect-all customtkinter --name Ziply --version-file windows-version.txt main.py
+".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --onedir --windowed --collect-all tkinterdnd2 --collect-all customtkinter --icon "assets\Ziply.ico" --add-data "assets\Ziply.ico;assets" --name Ziply --version-file windows-version.txt main.py
 if errorlevel 1 goto failed
 if not exist "dist\Ziply\Ziply.exe" goto failed
 echo Build complete: dist\Ziply\Ziply.exe

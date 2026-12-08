@@ -16,7 +16,9 @@ $tool = 'C:\Program Files (x86)\Windows Kits\10\App Certification Kit\MakeAppx.e
 if (!(Test-Path -LiteralPath $tool)) { $tool = (Get-Command MakeAppx.exe -ErrorAction Stop).Source }
 $release = Join-Path $root 'release'
 New-Item -ItemType Directory -Path $release -Force | Out-Null
-$output = Join-Path $release 'Ziply-1.0.0.0-x64.msix'
+[xml]$manifest = Get-Content -LiteralPath (Join-Path $root 'AppxManifest.xml') -Raw -Encoding UTF8
+$version = $manifest.Package.Identity.Version
+$output = Join-Path $release "Ziply-$version-x64.msix"
 if (Test-Path -LiteralPath $output) { throw "Output already exists: $output. Move it before rebuilding." }
 $stage = Join-Path ([IO.Path]::GetTempPath()) ('Ziply-MSIX-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $stage | Out-Null

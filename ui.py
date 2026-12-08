@@ -502,6 +502,11 @@ class Ziply:
 
 def main(initial_folder=None):
     app = TkinterDnD.Tk()
+    icon_path = Path(__file__).resolve().parent / "assets" / "Ziply.ico"
+
+    if icon_path.exists():
+       app.iconbitmap(str(icon_path))
+       
     window = Ziply(app)
     if initial_folder is not None:
         app.after_idle(lambda: window.load(initial_folder))
